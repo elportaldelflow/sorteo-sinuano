@@ -1,6 +1,4 @@
 import { NextResponse } from 'next/server';
-import { writeFile } from 'fs/promises';
-import path from 'path';
 
 export async function POST(req: Request) {
   try {
@@ -14,16 +12,15 @@ export async function POST(req: Request) {
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
 
-    const ext = path.extname(file.name) || '.jpg';
-    const filename = `comprobante-${Date.now()}-${Math.random().toString(36).substring(2, 8)}${ext}`;
-    const uploadDir = path.join(process.cwd(), 'public', 'uploads');
-    const filePath = path.join(uploadDir, filename);
-
-    await writeFile(filePath, buffer);
+    // En Vercel Serverless, convertimos a Base64 Data URL para que persista en PostgreSQL
+    // sin depender del sistema de archivos local de solo lectura
+    const mimeType = file.type || 'image/jpeg';
+    const base64 = buffer.toString('base64');
+    const dataUrl = `data:${mimeType};base64,${base64}`;
 
     return NextResponse.json({
       success: true,
-      url: `/uploads/${filename}`,
+      url: dataUrl,
     });
   } catch (error) {
     console.error('Error al subir archivo:', error);

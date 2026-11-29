@@ -3,14 +3,15 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = "file:./dev.db"
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 model SorteoConfig {
   id               String    @id @default("default")
   title            String    @default("Gran Rifa Fin de Año - Sinuano Noche")
-  description      String    @default("Participa por una Moto Yamaha NMAX 0km o ,000,000 COP en Efectivo. Juega con los últimos números de la Lotería Sinuano Noche del 31 de Diciembre de 2026.")
+  description      String    @default("Participa por una Moto Yamaha NMAX 0km o $15,000,000 COP en Efectivo. Juega con los últimos números de la Lotería Sinuano Noche del 31 de Diciembre de 2026.")
   pricePerNumber   Float     @default(25000)
   targetDate       DateTime  @default("2026-12-31T22:30:00.000Z")
   lotteryName      String    @default("Lotería Sinuano Noche")
@@ -18,7 +19,7 @@ model SorteoConfig {
   nequiName        String    @default("Organizador Sorteos")
   nequiQrUrl       String?
   winningNumber    String?
-  prizeDescription String    @default("Moto Yamaha NMAX 0km o '000.000 COP en Efectivo")
+  prizeDescription String    @default("Moto Yamaha NMAX 0km o $15'000.000 COP en Efectivo")
   totalNumbers     Int       @default(1000)
   adminPin         String    @default("1234")
   updatedAt        DateTime  @updatedAt
