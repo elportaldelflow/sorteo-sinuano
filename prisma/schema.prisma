@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model SorteoConfig {
+  id               String    @id @default("default")
+  title            String    @default("Gran Rifa Fin de Año - Sinuano Noche")
+  description      String    @default("Participa por una Moto Yamaha NMAX 0km o ,000,000 COP en Efectivo. Juega con los últimos números de la Lotería Sinuano Noche del 31 de Diciembre de 2026.")
+  pricePerNumber   Float     @default(25000)
+  targetDate       DateTime  @default("2026-12-31T22:30:00.000Z")
+  lotteryName      String    @default("Lotería Sinuano Noche")
+  nequiNumber      String    @default("300 123 4567")
+  nequiName        String    @default("Organizador Sorteos")
+  nequiQrUrl       String?
+  winningNumber    String?
+  prizeDescription String    @default("Moto Yamaha NMAX 0km o '000.000 COP en Efectivo")
+  totalNumbers     Int       @default(1000)
+  adminPin         String    @default("1234")
+  updatedAt        DateTime  @updatedAt
+}
+
+model Numero {
+  id            Int          @id @default(autoincrement())
+  numero        String       @unique
+  status        String       @default("DISPONIBLE")
+  reservedUntil DateTime?
+  orderId       String?
+  order         Order?       @relation(fields: [orderId], references: [id])
+  updatedAt     DateTime     @updatedAt
+}
+
+model Order {
+  id               String    @id @default(uuid())
+  code             String    @unique
+  buyerName        String
+  buyerPhone       String
+  buyerEmail       String?
+  totalAmount      Float
+  status           String    @default("PENDIENTE")
+  paymentProofUrl  String?
+  paymentReference String?
+  adminNotes       String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  numeros          Numero[]
+}
