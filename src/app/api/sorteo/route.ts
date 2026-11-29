@@ -1,7 +1,7 @@
-export const dynamic = 'force-dynamic';
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 
+export const dynamic = 'force-dynamic';
 
 export async function GET() {
   try {
@@ -26,9 +26,27 @@ export async function GET() {
     });
 
     // 2. Obtener configuración del sorteo
-    const config = await prisma.sorteoConfig.findUnique({
+    let config = await prisma.sorteoConfig.findUnique({
       where: { id: 'default' },
     });
+
+    if (!config) {
+      config = await prisma.sorteoConfig.create({
+        data: {
+          id: 'default',
+          title: 'Gran Rifa de Fin de Año - Sinuano Noche',
+          description: 'Gana una espectacular Moto Yamaha NMAX 0km o $15,000,000 COP en Efectivo con los números oficiales de la Lotería Sinuano Noche.',
+          pricePerNumber: 25000,
+          targetDate: new Date('2026-12-31T22:30:00.000Z'),
+          lotteryName: 'Lotería Sinuano Noche',
+          nequiNumber: '300 123 4567',
+          nequiName: 'Organizador Sorteos',
+          prizeDescription: 'Moto Yamaha NMAX 0km o $15.000.000 COP en Efectivo',
+          totalNumbers: 1000,
+          adminPin: '1234',
+        },
+      });
+    }
 
     // 3. Obtener números
     const numeros = await prisma.numero.findMany({
@@ -95,7 +113,18 @@ export async function GET() {
 export async function PUT(req: Request) {
   try {
     const body = await req.json();
-    const { adminPin, title, description, pricePerNumber, nequiNumber, nequiName, prizeDescription } = body;
+    const {
+      adminPin,
+      title,
+      description,
+      pricePerNumber,
+      lotteryName,
+      targetDate,
+      nequiNumber,
+      nequiName,
+      prizeDescription,
+      newPin,
+    } = body;
 
     const currentConfig = await prisma.sorteoConfig.findUnique({
       where: { id: 'default' },
@@ -108,12 +137,15 @@ export async function PUT(req: Request) {
     const updated = await prisma.sorteoConfig.update({
       where: { id: 'default' },
       data: {
-        title: title ?? currentConfig.title,
-        description: description ?? currentConfig.description,
-        pricePerNumber: pricePerNumber ? parseFloat(pricePerNumber) : currentConfig.pricePerNumber,
-        nequiNumber: nequiNumber ?? currentConfig.nequiNumber,
-        nequiName: nequiName ?? currentConfig.nequiName,
-        prizeDescription: prizeDescription ?? currentConfig.prizeDescription,
+        title: title !== undefined ? title : currentConfig.title,
+        description: description !== undefined ? description : currentConfig.description,
+        pricePerNumber: pricePerNumber !== undefined ? parseFloat(pricePerNumber) : currentConfig.pricePerNumber,
+        lotteryName: lotteryName !== undefined ? lotteryName : currentConfig.lotteryName,
+        targetDate: targetDate ? new Date(targetDate) : currentConfig.targetDate,
+        nequiNumber: nequiNumber !== undefined ? nequiNumber : currentConfig.nequiNumber,
+        nequiName: nequiName !== undefined ? nequiName : currentConfig.nequiName,
+        prizeDescription: prizeDescription !== undefined ? prizeDescription : currentConfig.prizeDescription,
+        adminPin: newPin ? String(newPin).trim() : currentConfig.adminPin,
       },
     });
 
