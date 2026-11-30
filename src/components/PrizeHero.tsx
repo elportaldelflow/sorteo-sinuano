@@ -29,7 +29,7 @@ export function PrizeHero({
   pricePerNumber,
   stats,
   ganadorInfo,
-}: PrizeHeroPro
+}: PrizeHeroProps) {
   return (
     <div className="relative overflow-hidden pt-6 pb-10">
       {/* Ganador Banner si ya se definió */}
