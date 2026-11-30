@@ -13,12 +13,12 @@ export default function HomePage() {
   const [loading, setLoading] = useState(true);
   const [config, setConfig] = useState<any>({
     title: 'Gran Rifa de Fin de Año - Sinuano Noche',
-    prizeDescription: 'Moto Yamaha NMAX 0km o $15,000,000 COP en Efectivo',
-    pricePerNumber: 25000,
+    prizeDescription: 'Sorteo de Xiaomi Redmi Note 15 o $ 500,000 COP en Efectivo',
+    pricePerNumber: 1000,
     targetDate: '2026-12-31T22:30:00.000Z',
     lotteryName: 'Lotería Sinuano Noche',
-    nequiNumber: '300 123 4567',
-    nequiName: 'Tu Nombre / Rifa Oficial',
+    nequiNumber: '302 255 3296',
+    nequiName: 'J***** C******* ',
   });
   const [stats, setStats] = useState({
     total: 1001,
