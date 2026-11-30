@@ -54,7 +54,7 @@ export function CountdownTimer({ targetDate }: CountdownProps) {
       <div className="flex items-center justify-center gap-2 text-slate-400 text-sm mb-4">
         <Clock className="w-4 h-4 text-purple-400 animate-pulse" />
         <span className="font-semibold tracking-wide uppercase text-xs">
-          Gran Sorteo Sinuano Noche: 31 de Diciembre de 2026
+          Gran Sorteo El Portal Del Flow: 25 de Diciembre de 2026
         </span>
       </div>
 
