@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { prisma } from "@/lib/prisma";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -12,10 +13,30 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "Sorteos PF | Sorteos y Boletos Digitales",
-  description: "Participa por una Moto Yamaha NMAX 0km o $15'000.000 COP con la Lotería Sinuano Noche del 31 de Diciembre de 2026. Pago por Nequi y comprobante inmediato.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const sorteo = await prisma.sorteoConfig.findUnique({
+    where: { id: "default" },
+  });
+  const title = sorteo?.title || "Sorteos PF | Sorteos y Boletos Digitales";
+  const description =
+    sorteo?.description ||
+    "Participa por una Moto Yamaha NMAX 0km o $15'000.000 COP con la Lotería Sinuano Noche del 31 de Diciembre de 2026. Pago por Nequi y comprobante inmediato.";
+
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      type: "website",
+    },
+    twitter: {
+      card: "summary",
+      title,
+      description,
+    },
+  };
+}
 
 export default function RootLayout({
   children,

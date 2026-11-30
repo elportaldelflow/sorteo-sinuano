@@ -29,7 +29,7 @@ export function PrizeHero({
   pricePerNumber,
   stats,
   ganadorInfo,
-}: PrizeHeroProps) {
+}: PrizeHeroPro
   return (
     <div className="relative overflow-hidden pt-6 pb-10">
       {/* Ganador Banner si ya se definió */}
@@ -52,7 +52,7 @@ export function PrizeHero({
       <div className="max-w-4xl mx-auto text-center space-y-6">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs sm:text-sm font-semibold tracking-wide">
           <Sparkles className="w-4 h-4 text-purple-400" />
-          <span>Sorteo Oficial El Portal Del FLow • Fin de Año 2026</span>
+          <span>Sorteo Oficial El Portal Del Flow • Fin de Año 2026</span>
         </div>
 
         <h1 className="text-4xl sm:text-6xl font-black text-white tracking-tight leading-tight">
