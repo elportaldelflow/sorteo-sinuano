@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Gran Rifa Sinuano Noche 2026 | Números y Boletos Digitales",
+  title: "Sorteos PF | Sorteos y Boletos Digitales",
   description: "Participa por una Moto Yamaha NMAX 0km o $15'000.000 COP con la Lotería Sinuano Noche del 31 de Diciembre de 2026. Pago por Nequi y comprobante inmediato.",
 };
 

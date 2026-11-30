@@ -91,10 +91,10 @@ export default function HomePage() {
             </div>
             <div>
               <span className="text-xs uppercase tracking-wider font-extrabold text-purple-400 block leading-none">
-                Sorteo Oficial
+                Sorteos
               </span>
               <span className="text-base font-black text-white leading-tight">
-                Sinuano Noche
+                PF
               </span>
             </div>
           </div>
@@ -272,7 +272,7 @@ export default function HomePage() {
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-slate-400">
             <Ticket className="w-4 h-4 text-purple-400" />
-            <span className="font-semibold">Plataforma de Rifas Automatizadas • Sorteo Sinuano Noche</span>
+            <span className="font-semibold">Sorteos PF • Plataforma de Rifas Automatizadas</span>
           </div>
 
           <div className="text-slate-500">
