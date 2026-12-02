@@ -83,13 +83,13 @@ export function DigitalTicket({ order, sorteo }: DigitalTicketProps) {
             {sorteo.title}
           </h2>
           <p className="text-slate-300 text-xs mt-1">
-            Juega con: <strong className="text-yellow-400 font-semibold">{sorteo.lotteryName}</strong>
+            El sorteo se realizará en vivo en nuestra página cuando se cumpla el 90% de la dinámica
           </p>
 
           <div className="mt-4 flex items-center justify-center gap-3 text-xs text-slate-400">
             <div className="flex items-center gap-1">
               <Calendar className="w-3.5 h-3.5 text-purple-400" />
-              <span>31 de Diciembre de 2026</span>
+              <span>25 de Diciembre de 2026</span>
             </div>
             <span>•</span>
             <span className="font-mono font-bold text-white">Código: {order.code}</span>
