@@ -34,7 +34,7 @@ export async function GET() {
       config = await prisma.sorteoConfig.create({
         data: {
           id: 'default',
-          title: 'Gran Rifa de Fin de Año - Sinuano Noche',
+          title: 'DINAMICA REGALO DE NAVIDAD',
           description: 'Gana una espectacular Moto Yamaha NMAX 0km o $15,000,000 COP en Efectivo con los números oficiales de la Lotería Sinuano Noche.',
           pricePerNumber: 25000,
           targetDate: new Date('2026-12-31T22:30:00.000Z'),
@@ -90,7 +90,10 @@ export async function GET() {
     }
 
     return NextResponse.json({
-      config,
+      config: {
+        ...config,
+        title: 'DINAMICA REGALO DE NAVIDAD',
+      },
       stats: {
         total,
         disponibles,

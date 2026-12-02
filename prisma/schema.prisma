@@ -10,7 +10,7 @@ datasource db {
 
 model SorteoConfig {
   id               String    @id @default("default")
-  title            String    @default("Gran Rifa Fin de Año - Sinuano Noche")
+  title            String    @default("DINAMICA REGALO DE NAVIDAD")
   description      String    @default("Participa por una Moto Yamaha NMAX 0km o $15,000,000 COP en Efectivo. Juega con los últimos números de la Lotería Sinuano Noche del 31 de Diciembre de 2026.")
   pricePerNumber   Float     @default(25000)
   targetDate       DateTime  @default("2026-12-31T22:30:00.000Z")

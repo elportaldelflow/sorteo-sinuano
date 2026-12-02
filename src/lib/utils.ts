@@ -26,7 +26,7 @@ export function buildWhatsAppLink(params: {
   const cleanPhone = params.sellerPhone.replace(/\D/g, '');
   const phoneWithCountry = cleanPhone.startsWith('57') ? cleanPhone : `57${cleanPhone}`;
   
-  const text = `¡Hola! Acabo de registrar mi compra para la Gran Rifa Sinuano Noche 🎰%0A%0A` +
+  const text = `¡Hola! Acabo de registrar mi compra para DINAMICA REGALO DE NAVIDAD 🎰%0A%0A` +
     `👤 *Nombre:* ${encodeURIComponent(params.buyerName)}%0A` +
     `🔖 *Código de Orden:* ${params.orderCode}%0A` +
     `🎟️ *Números apartados:* ${params.numeros.join(', ')}%0A` +

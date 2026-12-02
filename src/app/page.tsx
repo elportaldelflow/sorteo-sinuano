@@ -12,10 +12,10 @@ import Link from 'next/link';
 export default function HomePage() {
   const [loading, setLoading] = useState(true);
   const [config, setConfig] = useState<any>({
-    title: 'Gran Rifa de Fin de Año - Sinuano Noche',
+    title: 'DINAMICA REGALO DE NAVIDAD',
     prizeDescription: 'Sorteo de Xiaomi Redmi Note 15 o $ 500,000 COP en Efectivo',
     pricePerNumber: 1000,
-    targetDate: '2026-12-31T22:30:00.000Z',
+    targetDate: '2026-12-25T12:00:00.000Z',
     lotteryName: 'Lotería Sinuano Noche',
     nequiNumber: '302 255 3296',
     nequiName: 'J***** C******* ',

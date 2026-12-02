@@ -111,7 +111,7 @@ export function AdminConfigForm({ config, pin, onSaved }: AdminConfigFormProps) 
               <input
                 type="text"
                 required
-                placeholder="Ej: Gran Rifa Fin de Año - Sinuano Noche"
+                placeholder="Ej: DINAMICA REGALO DE NAVIDAD"
                 value={editTitle}
                 onChange={(e) => setEditTitle(e.target.value)}
                 className="w-full bg-slate-800/80 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white text-xs sm:text-sm focus:outline-none focus:border-purple-500"

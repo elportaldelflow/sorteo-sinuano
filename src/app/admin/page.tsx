@@ -211,7 +211,7 @@ export default function AdminPage() {
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-slate-800 pb-5">
         <div>
           <span className="text-xs font-bold text-purple-400 uppercase tracking-wider flex items-center gap-2">
-            <span>Rifa Activa: {config?.title || 'Gran Rifa Sinuano'}</span>
+            <span>Rifa Activa: {config?.title || 'DINAMICA REGALO DE NAVIDAD'}</span>
           </span>
           <h1 className="text-2xl sm:text-3xl font-black text-white">
             Panel de Control del Administrador

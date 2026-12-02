@@ -70,7 +70,7 @@ export default async function BoletoPage({ params }: Props) {
             numeros: order.numeros.map((n) => n.numero),
           }}
           sorteo={{
-            title: sorteo?.title || 'Gran Rifa Sinuano Noche',
+            title: 'DINAMICA REGALO DE NAVIDAD',
             prizeDescription: sorteo?.prizeDescription || 'Moto Yamaha NMAX 0km',
             targetDate: sorteo?.targetDate ? sorteo.targetDate.toISOString() : '2026-12-31T22:30:00Z',
             lotteryName: sorteo?.lotteryName || 'Lotería Sinuano Noche',

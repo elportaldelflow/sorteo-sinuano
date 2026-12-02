@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const title = sorteo?.title || "Sorteos PF | Sorteos y Boletos Digitales";
   const description =
     sorteo?.description ||
-    "Participa por una Moto Yamaha NMAX 0km o $15'000.000 COP con la Lotería Sinuano Noche del 31 de Diciembre de 2026. Pago por Nequi y comprobante inmediato.";
+    "Participa por un Celular Xiaomi Redmi Note 15 o $ 500.000 COP sorteo el portal del flow 25 de Diciembre de 2026. Pago por Nequi y comprobante inmediato.";
 
   return {
     title,
