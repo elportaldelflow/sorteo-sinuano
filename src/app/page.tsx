@@ -171,8 +171,8 @@ export default function HomePage() {
                 ¿Cómo se elige el número ganador?
               </h4>
               <p className="text-slate-400 text-xs leading-relaxed">
-                El sorteo se rige estrictamente por los resultados oficiales de la{' '}
-                <strong>Lotería Sinuano Noche</strong> del <strong>31 de Diciembre de 2026</strong>. Si tu número coincide con las últimas cifras oficiales, ¡eres el ganador!
+                El sorteo se rige estrictamente cuando se <strong>cumpla el 90% de la dinámica</strong>, fecha límite del{' '}
+                <strong>25 de Diciembre de 2026</strong>. Si tu número coincide con las últimas cifras oficiales, ¡eres el ganador!
               </p>
             </div>
 
@@ -202,7 +202,7 @@ export default function HomePage() {
                 ¿Cómo me contactan si resulto ganador?
               </h4>
               <p className="text-slate-400 text-xs leading-relaxed">
-                Al registrar tu boleto dejas tu número de WhatsApp. Una vez publicado el resultado oficial de Sinuano Noche, la organización se comunicará inmediatamente para coordinar la entrega de tu premio.
+                Al registrar tu boleto dejas tu número de WhatsApp. Una vez publicado el resultado en nuestras páginas oficiales, la organización se comunicará inmediatamente para coordinar la entrega de tu premio.
               </p>
             </div>
           </div>
@@ -276,7 +276,7 @@ export default function HomePage() {
           </div>
 
           <div className="text-slate-500">
-            Sorteo oficial programado para el 31 de Diciembre de 2026.
+            Sorteo oficial programado para el 25 de Diciembre de 2026.
           </div>
         </div>
       </footer>
