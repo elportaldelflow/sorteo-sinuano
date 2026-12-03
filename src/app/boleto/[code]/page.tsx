@@ -49,7 +49,7 @@ export default async function BoletoPage({ params }: Props) {
 
           <div className="flex items-center gap-2 text-purple-400 font-bold text-sm">
             <Ticket className="w-4 h-4" />
-            <span>Sorteo Sinuano Noche</span>
+            <span>Sorteos El Portal Del Flow</span>
           </div>
         </div>
       </header>
